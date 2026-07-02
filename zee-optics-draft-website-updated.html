@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zee Optics | Premium Optician Colombo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0b5ed7;
+      --deep:#06111f;
+      --dark:#080b10;
+      --white:#ffffff;
+      --soft:#eef6ff;
+      --wood:#8b5a2b;
+      --gold:#d9a441;
+      --gray:#718096;
+      --glass:rgba(255,255,255,.12);
+      --shadow:0 20px 50px rgba(0,0,0,.22);
+      --radius:22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Poppins,Arial,sans-serif;background:#f7fbff;color:#122033;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    #loader{position:fixed;inset:0;background:linear-gradient(135deg,#020814,#0b5ed7);z-index:9999;display:grid;place-items:center;transition:.7s ease}
+    #loader.hide{opacity:0;visibility:hidden}
+    .loader-box{text-align:center;color:white}
+    .loader-logo{width:110px;height:110px;border-radius:50%;background:white;color:var(--blue);display:grid;place-items:center;margin:0 auto 18px;font-size:38px;font-weight:900;box-shadow:0 0 0 12px rgba(255,255,255,.08),0 25px 70px rgba(0,0,0,.35);animation:pulse 1.3s infinite;overflow:hidden}
+    .loader-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+    .loader-box h2{letter-spacing:1px;margin-bottom:6px}
+    .loader-line{width:220px;height:5px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin:18px auto 0}
+    .loader-line span{display:block;width:45%;height:100%;background:white;border-radius:99px;animation:load 1s infinite alternate}
+    @keyframes pulse{50%{transform:scale(1.08)}}
+    @keyframes load{from{transform:translateX(-90%)}to{transform:translateX(170%)}}
+
+    header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(11,94,215,.12)}
+    .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--deep)}
+    .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#06111f);color:white;display:grid;place-items:center;font-weight:900;box-shadow:0 10px 25px rgba(11,94,215,.25);overflow:hidden}
+    .logo img{width:100%;height:100%;object-fit:cover}
+    .brand span small{display:block;font-size:11px;font-weight:500;color:var(--gray)}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{font-size:14px;font-weight:600;color:#1d2b3d}
+    .nav-btn{padding:10px 16px;background:var(--blue);color:white;border-radius:999px;box-shadow:0 12px 26px rgba(11,94,215,.25)}
+    .menu{display:none;border:0;background:var(--deep);color:white;border-radius:12px;padding:10px 12px;font-size:18px}
+
+    .hero{min-height:100vh;padding:130px 20px 70px;position:relative;overflow:hidden;background:
+      linear-gradient(rgba(2,8,20,.76),rgba(2,8,20,.72)),
+      url('https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1600&q=80') center/cover fixed; color:white}
+    .hero:after{content:"";position:absolute;inset:auto -120px -160px auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(11,94,215,.55),transparent 65%)}
+    .hero-wrap{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center;position:relative;z-index:2}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);border-radius:99px;margin-bottom:20px;font-size:14px}
+    .hero h1{font-size:clamp(40px,6vw,76px);line-height:1.03;margin-bottom:18px;font-weight:900}
+    .hero h1 span{color:#76b7ff}
+    .hero p{font-size:17px;line-height:1.8;color:#dcecff;max-width:640px;margin-bottom:28px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;border:0;cursor:pointer;transition:.25s;white-space:nowrap}
+    .btn:hover{transform:translateY(-3px)}
+    .primary{background:var(--blue);color:white;box-shadow:0 16px 35px rgba(11,94,215,.35)}
+    .secondary{background:white;color:var(--deep)}
+    .hero-card{background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.22);border-radius:32px;padding:26px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+    .hero-card img{border-radius:24px;height:300px;width:100%;object-fit:cover;margin-bottom:18px}
+    .rating{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .stars{color:#ffd166;font-weight:800;font-size:22px}
+    .review-num{font-size:14px;color:#dcecff}
+
+    section{padding:82px 20px}
+    .container{max-width:1200px;margin:auto}
+    .title{text-align:center;margin-bottom:42px}
+    .title small{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1.5px}
+    .title h2{font-size:clamp(30px,4vw,48px);margin-top:8px;color:var(--deep)}
+    .title p{color:var(--gray);max-width:720px;margin:12px auto 0;line-height:1.7}
+
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+    .about-img{border-radius:30px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+    .about-img img{height:460px;width:100%;object-fit:cover}
+    .wood-card{background:linear-gradient(135deg,rgba(139,90,43,.95),rgba(35,20,10,.95)),url('https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=80') center/cover;border-radius:30px;padding:34px;color:white;box-shadow:var(--shadow)}
+    .wood-card h3{font-size:32px;margin-bottom:14px}
+    .wood-card p{line-height:1.75;color:#fff4e2;margin-bottom:18px}
+    .info-list{display:grid;gap:12px;margin-top:20px}
+    .info-item{display:flex;gap:12px;background:rgba(255,255,255,.12);padding:14px;border-radius:16px}
+
+    .services{background:linear-gradient(180deg,#f7fbff,#eaf4ff)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:white;border-radius:var(--radius);padding:26px;box-shadow:0 12px 35px rgba(6,17,31,.08);border:1px solid rgba(11,94,215,.09);transition:.25s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 24px 55px rgba(6,17,31,.14)}
+    .icon{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--blue),#06111f);color:white;display:grid;place-items:center;font-size:26px;margin-bottom:18px}
+    .card h3{font-size:22px;margin-bottom:10px;color:var(--deep)}
+    .card p{color:var(--gray);line-height:1.7;font-size:15px}
+
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .product{background:white;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(6,17,31,.08);border:1px solid rgba(11,94,215,.08)}
+    .product img{height:190px;width:100%;object-fit:cover}
+    .product-body{padding:18px}
+    .product-body h3{font-size:18px;color:var(--deep)}
+    .product-body p{font-size:13px;color:var(--gray);margin:8px 0 14px;line-height:1.6}
+    .product-body a{display:inline-block;background:#eef6ff;color:var(--blue);font-weight:800;padding:9px 12px;border-radius:99px;font-size:13px}
+
+    .gallery{background:#06111f;color:white}
+    .gallery .title h2{color:white}
+    .gallery .title p{color:#bed6f4}
+    .gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+    .gallery-grid img{height:240px;width:100%;object-fit:cover;border-radius:22px;filter:saturate(1.05)}
+    .gallery-grid img:first-child{height:496px;grid-row:span 2}
+
+    .reviews-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+    .stat{background:white;padding:26px;border-radius:22px;box-shadow:0 12px 30px rgba(6,17,31,.08)}
+    .stat h3{font-size:34px;color:var(--blue)}
+    .stat p{color:var(--gray);font-weight:600}
+
+    .contact{background:linear-gradient(135deg,#ffffff,#e9f4ff)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    form,.contact-box{background:white;border-radius:28px;padding:28px;box-shadow:0 18px 45px rgba(6,17,31,.1);border:1px solid rgba(11,94,215,.08)}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--deep)}
+    input,textarea,select{width:100%;padding:14px 15px;border:1px solid #dbe8f6;border-radius:14px;font-family:inherit;margin-bottom:16px;outline:none;background:#fbfdff}
+    input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,94,215,.08)}
+    textarea{min-height:120px;resize:vertical}
+    .form-btn{width:100%;background:#25D366;color:white;font-size:16px}
+    .edit-note{background:#fff8e1;border:1px solid rgba(217,164,65,.35);color:#5f4200;padding:14px 16px;border-radius:16px;margin-bottom:18px;font-size:14px;line-height:1.6}
+    .social-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .social-row a{flex:1;min-width:120px;text-align:center;padding:12px 14px;border-radius:999px;color:white;font-weight:800;box-shadow:0 10px 25px rgba(6,17,31,.12)}
+    .instagram{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)!important;color:white!important}
+    .facebook{background:#1877F2!important;color:white!important}
+    .tiktok{background:#050505!important;color:white!important}
+    .google{background:#ffffff!important;color:#1a3558!important;border:1px solid #dbe8f6}
+    .wa-logo{display:flex!important;align-items:center;gap:10px;background:#25D366!important;color:white!important}
+    .wa-logo img,.floating .wa img{width:28px;height:28px;object-fit:cover;border-radius:50%}
+    .contact-box h3{font-size:28px;margin-bottom:15px;color:var(--deep)}
+    .contact-links{display:grid;gap:12px;margin:18px 0}
+    .contact-links a,.contact-links div{padding:14px;border-radius:16px;background:#eef6ff;color:#1a3558;font-weight:600}
+    iframe{width:100%;height:320px;border:0;border-radius:22px;margin-top:18px}
+
+    .floating{position:fixed;right:18px;bottom:18px;z-index:999;display:grid;gap:10px}
+    .floating a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:white;font-size:24px;box-shadow:0 12px 28px rgba(0,0,0,.25);overflow:hidden}
+    .call{background:var(--blue)}
+    .wa{background:#25D366}
+
+    footer{background:#040910;color:white;padding:34px 20px;text-align:center}
+    footer p{color:#acc2df;margin-top:8px;font-size:14px}
+
+    .reveal{opacity:0;transform:translateY(30px);transition:.7s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+
+    @media(max-width:900px){
+      nav{display:none;position:absolute;top:74px;left:18px;right:18px;background:white;border-radius:22px;padding:18px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}
+      nav.active{display:flex}
+      .menu{display:block}
+      .hero-wrap,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .cards,.products-grid,.reviews-row{grid-template-columns:1fr 1fr}
+      .gallery-grid{grid-template-columns:1fr}
+      .gallery-grid img:first-child{height:260px;grid-row:auto}
+    }
+    @media(max-width:560px){
+      .cards,.products-grid,.reviews-row{grid-template-columns:1fr}
+      .hero{padding-top:110px}
+      .hero-actions .btn{width:100%}
+      .brand span{font-size:14px}
+    }
+  </style>
+</head>
+<body>
+  <!--
+    QUICK EDIT AREA FOR CLIENT:
+    1) Replace LOGO_IMAGE_URL below in JavaScript with real logo/photo link.
+    2) Replace WHATSAPP_LOGO_URL with your WhatsApp logo image link if you want.
+    3) Replace Instagram/Facebook/TikTok links in Contact section.
+    4) Replace all Unsplash demo photo links with real Zee Optics photos before selling.
+  -->
+  <div id="loader">
+    <div class="loader-box">
+      <div class="loader-logo"><img id="loaderLogoImg" src="" alt="Zee Optics logo" onerror="this.style.display='none';this.parentElement.textContent='ZO';"></div>
+      <h2>Zee Optics</h2>
+      <p>Premium Eyewear & Lens Care</p>
+      <div class="loader-line"><span></span></div>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#home" class="brand">
+        <div class="logo"><img id="navLogoImg" src="" alt="Zee Optics logo" onerror="this.style.display='none';this.parentElement.textContent='ZO';"></div>
+        <span>Zee Optics <small>Optician • Colombo</small></span>
+      </a>
+      <button class="menu" onclick="toggleMenu()">☰</button>
+      <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#gallery">Gallery</a>
+        <a href="https://www.google.com/search?q=Zee+Optics+Colombo" target="_blank">Google</a>
+        <a href="#contact" class="nav-btn">Order Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-wrap">
+      <div class="reveal">
+        <div class="badge">⭐ 5.0 Rating • 272 Reviews • Colombo</div>
+        <h1>Clear Vision. <span>Premium Style.</span></h1>
+        <p>Zee Optics provides quality eyewear, accurate prescription lens support, frame selection, contact lenses, and friendly guidance for customers who want trusted eye-care service in Colombo.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="tel:+94777832837">Call 077 783 2837</a>
+          <a class="btn secondary" href="#products">View Products</a>
+          <a class="btn secondary" href="#contact">Send WhatsApp Message</a>
+          <a class="btn secondary" href="https://www.google.com/search?q=Zee+Optics+Colombo" target="_blank">View on Google</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&q=80" alt="Premium eyeglasses">
+        <div class="rating">
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="review-num">Trusted by hundreds of customers</div>
+          </div>
+          <strong>Optician</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-img reveal"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1200&q=80" alt="Eyewear showroom"></div>
+      <div class="wood-card reveal">
+        <h3>About Zee Optics</h3>
+        <p>A modern optician store located at Prince Street, Colombo. The website is designed to make customers quickly understand services, browse products, call instantly, find the shop on map, and send order or inquiry details through WhatsApp.</p>
+        <div class="info-list">
+          <div class="info-item">📍 NO, 113, Prince Street, Colombo 01100</div>
+          <div class="info-item">☎ 077 783 2837</div>
+          <div class="info-item">🕘 Opens 9:30 AM</div>
+          <div class="info-item">🚚 Delivery Available</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="title reveal"><small>What We Offer</small><h2>Eye Care & Optical Services</h2><p>Simple sections customers can understand fast. This is what makes the website useful, not just pretty.</p></div>
+      <div class="cards">
+        <div class="card reveal"><div class="icon">👓</div><h3>Frames Selection</h3><p>Modern, classic, office, student, and fashion frames for different face shapes and budgets.</p></div>
+        <div class="card reveal"><div class="icon">🔍</div><h3>Prescription Lenses</h3><p>Support for accurate prescription lenses, fast glasses making, and lens guidance.</p></div>
+        <div class="card reveal"><div class="icon">🛡️</div><h3>Quality Eyewear</h3><p>Durable products, clean finishing, comfortable fitting, and reliable customer support.</p></div>
+        <div class="card reveal"><div class="icon">🌙</div><h3>Blue Cut Lenses</h3><p>Useful for students, office workers, gamers, and customers who use screens daily.</p></div>
+        <div class="card reveal"><div class="icon">☀️</div><h3>Sunglasses</h3><p>Stylish and protective sunglasses for driving, outdoor use, and daily wear.</p></div>
+        <div class="card reveal"><div class="icon">👁️</div><h3>Contact Lenses</h3><p>Contact lens options and basic guidance for customers who prefer lens-free eyewear style.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="container">
+      <div class="title reveal"><small>Shop</small><h2>Popular Products</h2><p>Replace these demo images and prices with Zee Optics real products later.</p></div>
+      <div class="products-grid">
+        <div class="product reveal"><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=900&q=80" alt="Eyeglasses"><div class="product-body"><h3>Optical Frames</h3><p>Premium frames for daily use and office wear.</p><a href="#contact" onclick="setProduct('Optical Frames')">Order / Ask Price</a></div></div>
+        <div class="product reveal"><img src="https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=900&q=80" alt="Sunglasses"><div class="product-body"><h3>Sunglasses</h3><p>Stylish UV protection eyewear.</p><a href="#contact" onclick="setProduct('Sunglasses')">Order / Ask Price</a></div></div>
+        <div class="product reveal"><img src="https://images.unsplash.com/photo-1625591340248-6d289000f96a?auto=format&fit=crop&w=900&q=80" alt="Blue cut glasses"><div class="product-body"><h3>Blue Cut Lens</h3><p>For mobile, laptop, and office users.</p><a href="#contact" onclick="setProduct('Blue Cut Lens')">Order / Ask Price</a></div></div>
+        <div class="product reveal"><img src="https://images.unsplash.com/photo-1582142306909-195724d33ffc?auto=format&fit=crop&w=900&q=80" alt="Contact lenses"><div class="product-body"><h3>Contact Lenses</h3><p>Comfortable lens options and guidance.</p><a href="#contact" onclick="setProduct('Contact Lenses')">Order / Ask Price</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="title reveal"><small>Gallery</small><h2>Showroom & Eyewear Gallery</h2><p>Use real shop photos here before selling this to the client. Demo stock photos are okay for presentation, not final delivery.</p></div>
+      <div class="gallery-grid">
+        <img class="reveal" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&q=80" alt="Glasses gallery">
+        <img class="reveal" src="https://images.unsplash.com/photo-1556306535-38febf6782e7?auto=format&fit=crop&w=900&q=80" alt="Frames">
+        <img class="reveal" src="https://images.unsplash.com/photo-1556015048-4d3aa10df74c?auto=format&fit=crop&w=900&q=80" alt="Eyewear">
+        <img class="reveal" src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=900&q=80" alt="Optical glasses">
+        <img class="reveal" src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&q=80" alt="Sunglasses">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="reviews-row">
+        <div class="stat reveal"><h3>5.0</h3><p>Google Rating</p></div>
+        <div class="stat reveal"><h3>272</h3><p>Reviews</p></div>
+        <div class="stat reveal"><h3>9:30</h3><p>Opening Time</p></div>
+        <div class="stat reveal"><h3>113</h3><p>Prince Street</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="title reveal"><small>Contact & Order</small><h2>Send Message to WhatsApp</h2><p>Customer enters name, phone number, product/service need, and message. It opens WhatsApp with ready text.</p></div>
+      <div class="contact-grid">
+        <form onsubmit="sendWhatsApp(event)" class="reveal">
+          <div class="edit-note"><strong>Draft website edit note:</strong> Change logo, social links, product images, gallery photos, and map link from the marked places in this HTML file.</div>
+          <label>Your Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required>
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="Example: 0771234567" required>
+          <label>What do you need?</label>
+          <select id="need">
+            <option>Optical Frames</option>
+            <option>Prescription Lenses</option>
+            <option>Blue Cut Lens</option>
+            <option>Sunglasses</option>
+            <option>Contact Lenses</option>
+            <option>Fast Glasses Making</option>
+            <option>Other Inquiry</option>
+          </select>
+          <label>Message</label>
+          <textarea id="message" placeholder="Example: I need blue cut glasses. Please send available frame photos and price."></textarea>
+          <button class="btn form-btn" type="submit">Send to WhatsApp</button>
+        </form>
+        <div class="contact-box reveal">
+          <h3>Visit Zee Optics</h3>
+          <p>NO, 113, Prince Street, Colombo 01100</p>
+          <div class="contact-links">
+            <a href="tel:+94777832837">Call Now: 077 783 2837</a>
+            <a class="wa-logo" href="https://wa.me/94777832837" target="_blank"><img id="whatsappLogoImg" src="" alt="WhatsApp logo" onerror="this.style.display='none'"> Chat on WhatsApp</a>
+            <a class="google" href="https://www.google.com/search?q=Zee+Optics+Colombo" target="_blank">Open Google Business Profile</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Zee+Optics+113+Prince+Street+Colombo+01100" target="_blank">Open Google Maps</a>
+            <div>Delivery Available • Updated 11 weeks ago</div>
+            <div class="social-row">
+              <a class="instagram" href="https://www.instagram.com/zeeoptics/" target="_blank">Instagram</a>
+              <a class="facebook" href="https://www.facebook.com/zeeoptics/" target="_blank">Facebook</a>
+              <a class="tiktok" href="https://www.tiktok.com/@zeeoptics" target="_blank">TikTok</a>
+            </div>
+          </div>
+          <iframe loading="lazy" src="https://www.google.com/maps?q=Zee%20Optics%20113%20Prince%20Street%20Colombo%2001100&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="floating">
+    <a class="call" href="tel:+94777832837" title="Call">☎</a>
+    <a class="wa" href="https://wa.me/94777832837" target="_blank" title="WhatsApp"><img id="floatingWhatsappLogo" src="" alt="WhatsApp" onerror="this.style.display='none';this.parentElement.textContent='WA';"></a>
+  </div>
+
+  <footer>
+    <strong>Zee Optics</strong>
+    <p>Premium portfolio website demo by Incredible Tech Lab. Replace demo photos with real store photos before final client delivery.</p>
+  </footer>
+
+  <script>
+    // ===== EASY CLIENT EDIT LINKS =====
+    // Put direct image links here. Example: https://yourwebsite.com/logo.png
+    const LOGO_IMAGE_URL = ''; // ADD ZEE OPTICS LOGO / PHOTO LINK HERE
+    const WHATSAPP_LOGO_URL = ''; // ADD WHATSAPP LOGO PHOTO LINK HERE, or leave empty
+
+    function applyClientImages(){
+      if(LOGO_IMAGE_URL){
+        document.getElementById('loaderLogoImg').src = LOGO_IMAGE_URL;
+        document.getElementById('navLogoImg').src = LOGO_IMAGE_URL;
+      }
+      if(WHATSAPP_LOGO_URL){
+        document.getElementById('whatsappLogoImg').src = WHATSAPP_LOGO_URL;
+        document.getElementById('floatingWhatsappLogo').src = WHATSAPP_LOGO_URL;
+      }
+    }
+    applyClientImages();
+    window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('hide'),900)});
+    function toggleMenu(){document.getElementById('navMenu').classList.toggle('active')}
+    document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navMenu').classList.remove('active')));
+
+    const revealEls=document.querySelectorAll('.reveal');
+    const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show')}})},{threshold:.15});
+    revealEls.forEach(el=>observer.observe(el));
+
+    function setProduct(product){
+      document.getElementById('need').value = product;
+      document.getElementById('message').value = 'I am interested in ' + product + '. Please send available photos, details, and price.';
+    }
+
+    function sendWhatsApp(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value.trim();
+      const phone=document.getElementById('phone').value.trim();
+      const need=document.getElementById('need').value;
+      const message=document.getElementById('message').value.trim();
+      const shopNumber='94777832837';
+      const text=`Hello Zee Optics,%0A%0AMy Name: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AI Need: ${encodeURIComponent(need)}%0AMessage: ${encodeURIComponent(message || 'Please send details and price.')}%0A%0AThank you.`;
+      window.open(`https://wa.me/${shopNumber}?text=${text}`,'_blank');
+    }
+  </script>
+</body>
+</html>
